@@ -4,7 +4,7 @@
     box-sizing:border-box;
 }
 body,html {
-    font-family:'Times New Roman', Times, serif;
+    font-family:Arial, Helvetica, sans-serif;
     height:100%;
     width:100%;
 }
@@ -17,8 +17,112 @@ body,html {
 }
 .calculator-container {
     width:30%;
-    height:50%;
+    height:60%;
     background-color:#202427;
     border-radius:15px;
 }
+#input {
+    display:block;
+    width:70%;
+    background:#353B41;
+    border:2px solid black;
+    border:1px solid #8C97A1;
+    border-radius:8px;
+    margin:20px auto;
+    padding:20px 15px;
+    font-size:2em;
+    color:#D8DCDF;
+}
+#input:hover {
+    border:1px solid #44A6FC;
+}
+#input:focus {
+    outline:none;
+    border:2px solid #44A6FC;
+}
 
+.operator-operand-container {
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction:column;
+     /* width:100%; */
+    height:300px; 
+    row-gap:15px;
+}
+.parent-container {
+    display:flex;
+    column-gap:20px;
+}
+.child {
+    border-radius:50%;
+    padding:10px 20px;
+    font-size:2em;
+    color:white;
+    cursor:pointer;
+}
+.child.operand {
+    background:#8C97A1;
+}
+.child.operand:hover {
+    background:#E3E1E1;
+}
+.child.operator {
+    background:#FE9B1A;
+}
+.child.operator:hover {
+    background:#FECC8A;
+}
+.child.operator.sum, .child.operator.dot {
+    padding:0px;
+    width:58px;
+    height:56px;
+}
+@media (900px <= width <= 1175px) {
+  .child { 
+    padding:8px 17px;
+    font-size:1.6em;
+   }
+   .operator-operand-container {
+    row-gap:10px;
+   }
+   .parent-container {
+    column-gap:15px;
+   }
+}
+@media (700px <= width < 900px) {
+    .child { 
+    padding:5px 13px;
+    font-size:1.5em;
+   }
+   .operator-operand-container {
+    row-gap:8px;
+   }
+   .parent-container {
+    column-gap:8px;
+   }
+   .operator-operand-container {
+    height:255px; 
+   }
+   .calculator-container {
+    height:50%;
+   }
+}
+@media (width < 700px) {
+    .child { 
+    padding:3px 10px;
+    font-size:1.2em;
+   }
+   .operator-operand-container {
+    row-gap:7px;
+   }
+   .parent-container {
+    column-gap:7px;
+   }
+   .operator-operand-container {
+    height:220px; 
+   }
+   .calculator-container {
+    height:45%;
+   }
+}
