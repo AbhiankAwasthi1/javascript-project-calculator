@@ -73,56 +73,120 @@ body,html {
 .child.operator:hover {
     background:#FECC8A;
 }
-.child.operator.sum, .child.operator.dot {
-    padding:0px;
-    width:58px;
-    height:56px;
+.child.operator {
+    flex:0 0 57.8px;
+    min-width: 0;
+    text-align:center;
+}
+.child {
+    position: relative;
+    /* overflow: hidden; */
+}
+
+/* Animation layer */
+.child.operand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+
+    /* INSERT YOUR BACKGROUND COLOR HERE */
+    border-radius: 50%;
+    background: #FFFFFF;
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center;
+    transition: transform 0.05s ease-in-out;
+    z-index: 0;
+}
+.child.operator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+
+    /* INSERT YOUR BACKGROUND COLOR HERE */
+    border-radius: 50%;
+    background: #FBEB60;
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center;
+    transition: transform 0.05s ease-in-out;
+    z-index: 2;
+}
+
+.child:active::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Keep the selector's content above the animation */
+.child > * {
+    position: relative;
+    z-index: 1;
 }
 @media (900px <= width <= 1175px) {
-  .child { 
-    padding:8px 17px;
-    font-size:1.6em;
-   }
-   .operator-operand-container {
-    row-gap:10px;
+    .operator-operand-container {
+        row-gap:10px;
    }
    .parent-container {
-    column-gap:15px;
+        column-gap:15px;
    }
+  .child { 
+        padding:8px 17px;
+        font-size:1.6em;
+   }
+   .child.operator {
+        flex:0 0 48.24px;
+        min-width: 0;
+        text-align:center;  
+    }
 }
 @media (700px <= width < 900px) {
-    .child { 
-    padding:5px 13px;
-    font-size:1.5em;
+    .calculator-container {
+        height:50%;
    }
-   .operator-operand-container {
-    row-gap:8px;
+    .operator-operand-container {
+        row-gap:8px;
+        height:255px; 
    }
    .parent-container {
-    column-gap:8px;
+        column-gap:8px;
    }
-   .operator-operand-container {
-    height:255px; 
+    .child { 
+        padding:5px 13px;
+        font-size:1.5em;
    }
-   .calculator-container {
-    height:50%;
-   }
+   .child.operator {
+        flex:0 0 39.35px;
+        min-width: 0;
+        text-align:center;  
+    }
 }
 @media (width < 700px) {
-    .child { 
-    padding:3px 10px;
-    font-size:1.2em;
+    .calculator-container {
+        height:40%;
+        flex:0 0 180px;
    }
-   .operator-operand-container {
-    row-gap:7px;
+    .operator-operand-container {
+        height:150px; 
+        row-gap:7px;
    }
    .parent-container {
-    column-gap:7px;
+        column-gap:7px;
    }
-   .operator-operand-container {
-    height:220px; 
+    .child { 
+        padding:3px 10px;
+        font-size:1.2em;
    }
-   .calculator-container {
-    height:45%;
-   }
+   .child.operator {
+        flex:0 0 30.65px;
+        min-width: 0;
+        text-align:center;  
+    }
 }
