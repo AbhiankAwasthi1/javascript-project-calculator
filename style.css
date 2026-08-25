@@ -1,0 +1,214 @@
+*, *::before, *::after {
+    padding:0;
+    margin:0;
+    box-sizing:border-box;
+}
+body,html {
+    font-family:Arial, Helvetica, sans-serif;
+    height:100%;
+    width:100%;
+    background:#252323;
+}
+.main-container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100%;
+}
+.calculator-container {
+    width:30%;
+    height:60%;
+    background-color:#202427;
+    border-radius:15px;
+    box-shadow: 0 0 1px 1px rgba(0,0,0,0.5),0 0 1px 1px rgba(0,0,0,0.5) inset;
+}
+#input {
+    display:block;
+    width:70%;
+    background:#353B41;
+    /* border:2px solid black; */
+    border:1px solid #8C97A1;
+    border-radius:8px;
+    margin:20px auto;
+    padding:20px 15px;
+    font-size:2em;
+    color:#D8DCDF;
+}
+/* #input:hover {
+    border:1px solid #44A6FC;
+} */
+#input:focus {
+    outline:none;
+    border:1px solid #8C97A1;
+}
+.input-container {
+    position: relative;
+}
+
+.cursor {
+    position: absolute;
+    width: 2px;
+    height: 70%;
+    background: #D8DCDF; /* Changed from black so it's visible on dark background */
+    top: 50%;
+    transform: translateY(-50%);
+    animation: blink 0.8s infinite;
+    pointer-events: none;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.operator-operand-container {
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction:column;
+     /* width:100%; */
+    height:300px; 
+    row-gap:15px;
+}
+.parent-container {
+    display:flex;
+    column-gap:20px;
+}
+.child {
+    border-radius:50%;
+    padding:10px 20px;
+    font-size:2em;
+    color:white;
+    cursor:pointer;
+}
+.child.operand {
+    background:#8C97A1;
+}
+.child.operand:hover {
+    background:#E3E1E1;
+}
+.child.operator {
+    background:#FE9B1A;
+}
+.child.operator:hover {
+    background:#FECC8A;
+}
+.child.operator {
+    flex:0 0 57.8px;
+    min-width: 0;
+    text-align:center;
+}
+.child {
+    position: relative;
+    /* overflow: hidden; */
+}
+
+/* Animation layer */
+.child.operand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+
+    /* INSERT YOUR BACKGROUND COLOR HERE */
+    border-radius: 50%;
+    background: #FFFFFF;
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center;
+    transition: transform 0.05s ease-in-out;
+    z-index: 0;
+}
+.child.operator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+
+    /* INSERT YOUR BACKGROUND COLOR HERE */
+    border-radius: 50%;
+    background: #FBEB60;
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center;
+    transition: transform 0.05s ease-in-out;
+    z-index: 2;
+}
+
+.child:active::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Keep the selector's content above the animation */
+.child > * {
+    position: relative;
+    z-index: 1;
+}
+@media (900px <= width <= 1175px) {
+    .operator-operand-container {
+        row-gap:10px;
+   }
+   .parent-container {
+        column-gap:15px;
+   }
+  .child { 
+        padding:8px 17px;
+        font-size:1.6em;
+   }
+   .child.operator {
+        flex:0 0 48.24px;
+        min-width: 0;
+        text-align:center;  
+    }
+}
+@media (700px <= width < 900px) {
+    .calculator-container {
+        height:50%;
+   }
+    .operator-operand-container {
+        row-gap:8px;
+        height:255px; 
+   }
+   .parent-container {
+        column-gap:8px;
+   }
+    .child { 
+        padding:5px 13px;
+        font-size:1.5em;
+   }
+   .child.operator {
+        flex:0 0 39.35px;
+        min-width: 0;
+        text-align:center;  
+    }
+}
+@media (width < 700px) {
+    .calculator-container {
+        height:40%;
+        flex:0 0 180px;
+   }
+    .operator-operand-container {
+        height:150px; 
+        row-gap:7px;
+   }
+   .parent-container {
+        column-gap:7px;
+   }
+    .child { 
+        padding:3px 10px;
+        font-size:1.2em;
+   }
+   .child.operator {
+        flex:0 0 30.65px;
+        min-width: 0;
+        text-align:center;  
+    }
+}
