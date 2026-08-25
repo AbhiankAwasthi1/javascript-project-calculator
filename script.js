@@ -211,3 +211,139 @@ document.addEventListener('keydown', function (event) {
         return;
     }
 });
+function computeAllResults() {
+    const expression = input.value;
+
+    if (!expression) {
+        return;
+    }
+
+    try {
+        const result = evaluateExpression(expression);
+
+        input.value = String(result);
+
+        // Put the logical cursor at the end of the result
+        input.setSelectionRange(input.value.length, input.value.length);
+
+        updateCursor();
+    } catch (error) {
+        console.error(error);
+        input.value = "Error";
+        input.setSelectionRange(input.value.length, input.value.length);
+        updateCursor();
+    }
+}
+
+
+function evaluateExpression(expression) {
+    const tokens = tokenize(expression);
+
+    if (tokens.length === 0) {
+        throw new Error("Empty expression");
+    }
+
+    const reducedTokens = [];
+
+    let currentValue = Number(tokens[0]);
+
+    for (let i = 1; i < tokens.length; i += 2) {
+        const operator = tokens[i];
+        const nextValue = Number(tokens[i + 1]);
+
+        if (!Number.isFinite(nextValue)) {
+            throw new Error("Invalid number");
+        }
+
+        if (operator === 'x') {
+            currentValue *= nextValue;
+        } else if (operator === '/') {
+            if (nextValue === 0) {
+                throw new Error("Division by zero");
+            }
+
+            currentValue /= nextValue;
+        } else {
+            // + and - are saved for the second stage
+            reducedTokens.push(currentValue);
+            reducedTokens.push(operator);
+
+            currentValue = nextValue;
+        }
+    }
+
+    // Add the final value
+    reducedTokens.push(currentValue);
+
+    // Second pass: handle + and -
+    let result = Number(reducedTokens[0]);
+
+    for (let i = 1; i < reducedTokens.length; i += 2) {
+        const operator = reducedTokens[i];
+        const value = Number(reducedTokens[i + 1]);
+
+        if (operator === '+') {
+            result += value;
+        } else if (operator === '-') {
+            result -= value;
+        }
+    }
+
+    return result;
+}
+
+
+function tokenize(expression) {
+    const tokens = [];
+    let currentNumber = '';
+
+    for (const character of expression) {
+
+        // Build a number
+        if (
+            (character >= '0' && character <= '9') ||
+            character === '.'
+        ) {
+            currentNumber += character;
+            continue;
+        }
+
+        // We encountered an operator
+        if (character === '+' || character === '-' ||
+            character === 'x' || character === '/') {
+
+            if (currentNumber === '') {
+                throw new Error("Missing number");
+            }
+
+            const number = Number(currentNumber);
+
+            if (!Number.isFinite(number)) {
+                throw new Error("Invalid number");
+            }
+
+            tokens.push(number);
+            tokens.push(character);
+
+            currentNumber = '';
+            continue;
+        }
+
+        throw new Error(`Invalid character: ${character}`);
+    }
+
+    // Push the final number
+    if (currentNumber === '') {
+        throw new Error("Expression cannot end with an operator");
+    }
+
+    const finalNumber = Number(currentNumber);
+
+    if (!Number.isFinite(finalNumber)) {
+        throw new Error("Invalid number");
+    }
+
+    tokens.push(finalNumber);
+
+    return tokens;
+}
